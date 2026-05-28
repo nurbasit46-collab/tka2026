@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman Hasil TKA 2026 - SMPN 1 Sukowono</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1e3a8a; /* Navy Utama */
+            --primary-dark: #0f172a;  /* Slate Navy Gelap */
+            --accent-color: #0284c7;  /* Cyan Biru */
+            --bg-body: #f8fafc;       /* Abu-abu terang elegan */
+            --text-dark: #334155;     /* Warna teks */
+            --border-color: #e2e8f0;  /* Pembatas tipis */
+            --success: #16a34a;       /* Hijau (Memadai) */
+            --warning: #ea580c;       /* Oranye (Baik) */
+            --danger: #dc2626;        /* Merah (Kurang) */
+            --muted: #64748b;         /* Abu-abu (Kosong/-) */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Banner Atas */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 3.5rem 1rem;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-content h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-content h2 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            opacity: 0.95;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-content p {
+            font-size: 0.9rem;
+            opacity: 0.75;
+            font-style: italic;
+        }
+
+        /* Layout Utama */
+        main {
+            max-width: 1050px;
+            margin: -2.5rem auto 4rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Kotak Pencarian Data */
+        .search-card {
+            background: #ffffff;
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+            text-align: center;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .search-card h3 {
+            color: var(--primary-dark);
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .search-sub {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .search-wrapper {
+            display: flex;
+            gap: 12px;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .search-wrapper input {
+            flex: 1;
+            padding: 0.8rem 1.2rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-wrapper input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15);
+        }
+
+        .btn-search {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .btn-search:hover {
+            background-color: #0369a1;
+        }
+
+        /* Tampilan Hasil Pencarian */
+        .result-container {
+            margin-top: 2rem;
+            display: none; 
+            text-align: left;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Desain Tabel */
+        .table-responsive {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+            border: 1px solid var(--border-color);
+            overflow-x: auto;
+            margin-bottom: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--primary-dark);
+            font-weight: 600;
+            text-align: left;
+            padding: 1rem 1.2rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        td {
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid var(--border-color);
+            background-color: #ffffff;
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .student-name {
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        /* Desain Badge Keterangan Otomatis */
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .badge-memadai { background-color: #e6f4ea; color: var(--success); border: 1px solid #bbf7d0; }
+        .badge-kurang { background-color: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+        .badge-baik { background-color: #fff7ed; color: var(--warning); border: 1px solid #ffedd5; }
+        .badge-kosong { background-color: #f1f5f9; color: var(--muted); border: 1px solid #cbd5e1; }
+
+        /* Card Informasi Alur */
+        .info-section {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .info-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            border-left: 4px solid var(--accent-color);
+            padding-left: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .alert-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #ea580c;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #9a3412;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            color: var(--muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 5px;
+        }
+
+        @media (max-width: 640px) {
+            .search-wrapper { flex-direction: column; }
+            .btn-search { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>HASIL TES KEMAMPUAN AKADEMIK (TKA) 2026</h1>
+            <h2>SMPN 1 SUKOWONO</h2>
+            <p>Alamat: Jl. Imam Sukarto No. 14 Baletbaru, Kec. Sukowono, Kab. Jember</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="search-card">
+            <h3>Pencarian Data Hasil Ujian Siswa</h3>
+            <p class="search-sub">Silakan ketik NISN atau Nama Lengkap Calon Siswa</p>
+            
+            <div class="search-wrapper">
+                <input type="text" id="inputCari" placeholder="Contoh: 109362037 atau MUHAMMAD LANANG...">
+                <button class="btn-search" onclick="prosesCari()">Cari Hasil</button>
+            </div>
+
+            <div class="result-container" id="areaHasil"></div>
+        </section>
+
+        <section class="info-section">
+            <div class="info-title">Panduan Verifikasi & Langkah Lanjutan</div>
+            <p style="font-size: 0.95rem; color: #475569; margin-bottom: 1rem;">
+                Bagi wali murid yang datanya sudah cocok di database spreadsheet sekolah (<strong>data tka 2026</strong>), silakan ikuti petunjuk berikut:
+            </p>
+            <ol style="padding-left: 1.2rem; font-size: 0.9rem; color: #475569;">
+                <li style="margin-bottom: 0.5rem;">Cetak halaman bukti pencarian hasil nilai TKA ini sebagai dokumen pelengkap berkas.</li>
+                <li style="margin-bottom: 0.5rem;">Bawa Dokumen Pendukung asli beserta Fotokopi (Akta Kelahiran, Kartu Keluarga, dan SKL SD masing-masing 2 rangkap).</li>
+                <li style="margin-bottom: 0.5rem;">Lakukan penyerahan berkas ke Loket Layanan PPDB di Kampus SMPN 1 Sukowono pada jam kerja operasional (08.00 s.d 12.00 WIB).</li>
+            </ol>
+
+            <div class="alert-box">
+                <strong>⚠️ PERHATIAN:</strong> Harap lakukan proses konfirmasi pendaftaran sesuai lini masa resmi sekolah agar status hak penempatan nomor registrasi siswa tidak terhapus otomatis oleh sistem.
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Panitia Pelaksana PPDB & Tim IT SMPN 1 Sukowono. All Rights Reserved.</p>
+        <p style="font-size: 0.75rem; margin-top: 4px; opacity: 0.7;">Sistem Sinkronisasi Otomatis Dokumen Cloud Spreadsheet Server</p>
+    </footer>
+
+    <script>
+        // Database Array Terintegrasi Penuh Berdasarkan Sampel Excel/Spreadsheet Anda
+        const databaseTka = [
+            { nisn: "109362037", nama: "MUHAMMAD LANANG MAULANA", ttl: "Jember, 8 Agustus 2010", mat: "53.33", ket_mat: "Memadai", ind: "73.33", ket_ind: "Memadai" },
+            { nisn: "108305762", nama: "HAFIZAH DHEA ANANTA", ttl: "JEMBER, 15 Juni 2010", mat: "30.00", ket_mat: "Kurang", ind: "26.67", ket_ind: "Kurang" },
+            { nisn: "109122311", nama: "OZIL FEDIOKTA RAHMAN", ttl: "Jember, 12 Oktober 2010", mat: "36.67", ket_mat: "Memadai", ind: "43.33", ket_ind: "Kurang" },
+            { nisn: "109874663", nama: "PASHA RIZKY ALAMSYAH", ttl: "JEMBER, 14 Agustus 2010", mat: "20.00", ket_mat: "Kurang", ind: "46.67", ket_ind: "Kurang" },
+            { nisn: "111072169", nama: "MUHAMMAD RIKI ZAENULLAH", ttl: "JEMBER, 13 Mei 2011", mat: "36.67", ket_mat: "Memadai", ind: "53.33", ket_ind: "Memadai" },
+            { nisn: "102042509", nama: "KAMILATUT DINIYAH", ttl: "Jember, 10 Mei 2010", mat: "30.00", ket_mat: "Kurang", ind: "70.00", ket_ind: "Memadai" },
+            { nisn: "103560077", nama: "KIRIN AGUSTIN", ttl: "JEMBER, 16 Agustus 2010", mat: "-", ket_mat: "-", ind: "-", ket_ind: "-" },
+            { nisn: "113443031", nama: "SUCI RAMADHANI", ttl: "JEMBER, 23 Agustus 2010", mat: "30.00", ket_mat: "Kurang", ind: "40.00", ket_ind: "Kurang" },
+            { nisn: "093523301", nama: "FAJRIYANDI FIRMANSYAH", ttl: "Jember, 9 Mei 2009", mat: "26.67", ket_mat: "Kurang", ind: "16.67", ket_ind: "Kurang" },
+            { nisn: "107644707", nama: "MOH.FARIS ABDILLAH", ttl: "Jember, 22 Mei 2010", mat: "30.00", ket_mat: "Kurang", ind: "66.67", ket_ind: "Memadai" },
+            { nisn: "091490872", nama: "MUHAMAD FAHRIL HOLIDIR RAHMAN", ttl: "JEMBER, 20 Februari 2009", mat: "36.67", ket_mat: "Memadai", ind: "46.67", ket_ind: "Kurang" },
+            { nisn: "119735877", nama: "SITTI IKA HASANAH", ttl: "JEMBER, 25 Mei 2011", mat: "36.67", ket_mat: "Memadai", ind: "63.33", ket_ind: "Memadai" },
+            { nisn: "115444100", nama: "SITI SAFIRA", ttl: "JEMBER, 2 Maret 2011", mat: "30.00", ket_mat: "Kurang", ind: "33.33", ket_ind: "Kurang" },
+            { nisn: "101013898", nama: "AULIA AGUSTIN RAHMADANI", ttl: "JEMBER, 31 Agustus 2010", mat: "30.00", ket_mat: "Kurang", ind: "40.00", ket_ind: "Kurang" },
+            { nisn: "101628041", nama: "NOVIA ZULFI TRI ANDINI", ttl: "JEMBER, 2 November 2010", mat: "23.33", ket_mat: "Kurang", ind: "36.67", ket_ind: "Kurang" },
+            { nisn: "108503235", nama: "FADILA", ttl: "JEMBER, 10 Juli 2010", mat: "43.33", ket_mat: "Memadai", ind: "76.67", ket_ind: "Baik" },
+            { nisn: "108430321", nama: "MUHAMMAD ABU HASAN BASRI", ttl: "JEMBER, 1 Oktober 2010", mat: "36.67", ket_mat: "Memadai", ind: "46.67", ket_ind: "Kurang" },
+            { nisn: "108820586", nama: "RAHAINOR RIDO", ttl: "JEMBER, 18 Oktober 2010", mat: "36.67", ket_mat: "Memadai", ind: "36.67", ket_ind: "Kurang" },
+            { nisn: "121934360", nama: "RAKA PRANATA", ttl: "JEMBER, 17 November 2012", mat: "23.33", ket_mat: "Kurang", ind: "30.00", ket_ind: "Kurang" },
+            { nisn: "113761512", nama: "ATIKAH MAULIDA FEBYANA", ttl: "JEMBER, 23 Februari 2011", mat: "40.00", ket_mat: "Memadai", ind: "60.00", ket_ind: "Memadai" },
+            { nisn: "118936033", nama: "JESICA PUTRI NUR AINI", ttl: "JEMBER, 27 Januari 2011", mat: "16.67", ket_mat: "Kurang", ind: "43.33", ket_ind: "Kurang" },
+            { nisn: "118785497", nama: "EKA DWI YULIANTI", ttl: "Jember, 2 Juli 2011", mat: "23.33", ket_mat: "Kurang", ind: "70.00", ket_ind: "Memadai" },
+            { nisn: "109257057", nama: "MUHAMMAD RIFQI FIRMANSYAH", ttl: "JEMBER, 26 September 2010", mat: "33.33", ket_mat: "Memadai", ind: "26.67", ket_ind: "Kurang" },
+            { nisn: "106173657", nama: "M DAIROBI PUTRA FAKIHUDIN", ttl: "Jember, 15 September 2010", mat: "33.33", ket_mat: "Memadai", ind: "46.67", ket_ind: "Kurang" },
+            { nisn: "101213764", nama: "PRIPTA SAZKIA DEWI", ttl: "jember, 26 Oktober 2010", mat: "43.33", ket_mat: "Memadai", ind: "53.33", ket_ind: "Memadai" },
+            { nisn: "112891571", nama: "RENDRA DWI SAPUTRA", ttl: "Jember, 7 April 2011", mat: "26.67", ket_mat: "Kurang", ind: "43.33", ket_ind: "Kurang" },
+            { nisn: "108657989", nama: "IFATUL KOMARIYAH", ttl: "JEMBER, 9 Desember 2010", mat: "36.67", ket_mat: "Memadai", ind: "60.00", ket_ind: "Memadai" },
+            { nisn: "115189829", nama: "IRMAWATI", ttl: "JEMBER, 22 Maret 2011", mat: "30.00", ket_mat: "Kurang", ind: "73.33", ket_ind: "Memadai" },
+            { nisn: "102838185", nama: "SATRIATUL PUTRA", ttl: "Sumenep, 4 Juni 2010", mat: "30.00", ket_mat: "Kurang", ind: "43.33", ket_ind: "Kurang" },
+            { nisn: "082197389", nama: "AINI", ttl: "JEMBER, 15 Agustus 2008", mat: "46.67", ket_mat: "Memadai", ind: "40.00", ket_ind: "Kurang" },
+            { nisn: "119578681", nama: "MUHAMMAD RIFQI MAULANA RAMADHAN", ttl: "JEMBER, 11 Juni 2011", mat: "43.33", ket_mat: "Memadai", ind: "46.67", ket_ind: "Kurang" },
+            { nisn: "106150688", nama: "ROISATUL HASANAH", ttl: "JEMBER, 15 Juli 2010", mat: "36.67", ket_mat: "Memadai", ind: "60.00", ket_ind: "Memadai" },
+            { nisn: "119715369", nama: "KIENZA RAFAELL SANTOSO", ttl: "JEMBER, 21 Februari 2011", mat: "36.67", ket_mat: "Memadai", ind: "70.00", ket_ind: "Memadai" },
+            { nisn: "109465526", nama: "ABDUL WARIS", ttl: "Jember, 10 September 2010", mat: "50.00", ket_mat: "Memadai", ind: "60.00", ket_ind: "Memadai" },
+            { nisn: "102750797", nama: "EVI REGINA RAHMA WARDAH", ttl: "JEMBER, 14 Oktober 2010", mat: "36.67", ket_mat: "Memadai", ind: "66.67", ket_ind: "Memadai" },
+            { nisn: "114423764", nama: "INDRI", ttl: "JEMBER, 11 Juni 2011", mat: "-", ket_mat: "-", ind: "-", ket_ind: "-" },
+            { nisn: "095783192", nama: "SITI SUFIYANA", ttl: "JEMBER, 3 Agustus 2009", mat: "40.00", ket_mat: "Memadai", ind: "70.00", ket_ind: "Memadai" },
+            { nisn: "101588270", nama: "AZRIEL WIJAYA", ttl: "JEMBER, 2 Desember 2010", mat: "40.00", ket_mat: "Memadai", ind: "73.33", ket_ind: "Memadai" },
+            { nisn: "114548482", nama: "SERLI", ttl: "JEMBER, 20 Mei 2011", mat: "40.00", ket_mat: "Memadai", ind: "50.00", ket_ind: "Memadai" },
+            { nisn: "103224445", nama: "MOCH KEVIL ALFARISKI", ttl: "JEMBER, 18 Juni 2010", mat: "43.33", ket_mat: "Memadai", ind: "60.00", ket_ind: "Memadai" },
+            { nisn: "101288856", nama: "INTAN NURUL AZIQIN", ttl: "JEMBER, 17 April 2010", mat: "46.67", ket_mat: "Memadai", ind: "60.00", ket_ind: "Memadai" },
+            { nisn: "114216577", nama: "KARIMATUS ZAKIYAH", ttl: "JEMBER, 2 April 2011", mat: "43.33", ket_mat: "Memadai", ind: "66.67", ket_ind: "Memadai" },
+            { nisn: "115084743", nama: "MAHILLA AHMAD AZZAHRO", ttl: "JEMBER, 15 Januari 2011", mat: "50.00", ket_mat: "Memadai", ind: "76.67", ket_ind: "Baik" },
+            { nisn: "102027088", nama: "MUHAMMAD DANI", ttl: "JEMBER, 25 Agustus 2010", mat: "33.33", ket_mat: "Memadai", ind: "36.67", ket_ind: "Kurang" },
+            { nisn: "101727785", nama: "MANDALIKA", ttl: "JEMBER, 5 September 2010", mat: "30.00", ket_mat: "Kurang", ind: "60.00", ket_ind: "Memadai" },
+            { nisn: "101307394", nama: "TAZKIYATUN NUFUS", ttl: "Jember, 15 Juni 2010", mat: "36.67", ket_mat: "Memadai", ind: "63.33", ket_ind: "Memadai" },
+            { nisn: "116151706", nama: "IFADATUS SORO'IS", ttl: "JEMBER, 4 April 2011", mat: "46.67", ket_mat: "Memadai", ind: "60.00", ket_ind: "Memadai" },
+            { nisn: "105789086", nama: "RENDI", ttl: "Jember, 19 Mei 2010", mat: "30.00", ket_mat: "Kurang", ind: "40.00", ket_ind: "Kurang" },
+            { nisn: "102410668", nama: "M KOHER", ttl: "JEMBER, 5 Juni 2010", mat: "36.67", ket_mat: "Memadai", ind: "36.67", ket_ind: "Kurang" },
+            { nisn: "105460336", nama: "MOCH DUWI SAPUTRA", ttl: "JEMBER, 26 November 2010", mat: "23.33", ket_mat: "Kurang", ind: "53.33", ket_ind: "Memadai" },
+            { nisn: "101130291", nama: "SOFYAN ALAN BAHTIAR", ttl: "JEMBER, 7 Juni 2010", mat: "10.00", ket_mat: "Kurang", ind: "20.00", ket_ind: "Kurang" },
+            { nisn: "105829129", nama: "MELINDA VALENA PUTRI", ttl: "JEMBER, 27 Mei 2010", mat: "23.33", ket_mat: "Kurang", ind: "66.67", ket_ind: "Memadai" },
+            { nisn: "113837797", nama: "HENDRA DWI SAPUTRA", ttl: "JEMBER, 8 Maret 2011", mat: "30.00", ket_mat: "Kurang", ind: "50.00", ket_ind: "Memadai" },
+            { nisn: "102020724", nama: "ADITYA PUTRA ADEK WIJANARKO", ttl: "JEMBER, 3 Mei 2010", mat: "30.00", ket_mat: "Kurang", ind: "60.00", ket_ind: "Memadai" },
+            { nisn: "094181615", nama: "VALENTINOS AMALAKE", ttl: "JEMBER, 21 Oktober 2009", mat: "43.33", ket_mat: "Memadai", ind: "66.67", ket_ind: "Memadai" },
+            { nisn: "103752122", nama: "RAYHAN ZAKKY ABDILLAH", ttl: "JEMBER, 19 November 2010", mat: "50.00", ket_mat: "Memadai", ind: "83.33", ket_ind: "Baik" },
+            { nisn: "105071666", nama: "MUHAMMAD AGUS MAHARDIKA RAMADHANI", ttl: "JEMBER, 17 Agustus 2010", mat: "36.67", ket_mat: "Memadai", ind: "73.33", ket_ind: "Memadai" },
+            { nisn: "093704450", nama: "EVANDI MAULANA", ttl: "JEMBER, 3 Juni 2009", mat: "26.67", ket_mat: "Kurang", ind: "53.33", ket_ind: "Memadai" },
+            { nisn: "111508984", nama: "ANISA OLIVIA PUTRI", ttl: "JEMBER, 30 April 2011", mat: "30.00", ket_mat: "Kurang", ind: "73.33", ket_ind: "Memadai" },
+            { nisn: "114187888", nama: "ALMALIKA SOFA MARWA INSANI", ttl: "JEMBER, 11 Maret 2011", mat: "33.33", ket_mat: "Memadai", ind: "36.67", ket_ind: "Kurang" },
+            { nisn: "112243003", nama: "SITTI MASRURATUL HASANAH", ttl: "JEMBER, 24 Januari 2011", mat: "26.67", ket_mat: "Kurang", ind: "63.33", ket_ind: "Memadai" },
+            { nisn: "119761764", nama: "EGI HADIANATA PRATAMA", ttl: "JEMBER, 1 Maret 2011", mat: "53.33", ket_mat: "Memadai", ind: "56.67", ket_ind: "Memadai" },
+            { nisn: "112609276", nama: "YUYUN", ttl: "JEMBER, 20 Juli 2010", mat: "40.00", ket_mat: "Memadai", ind: "53.33", ket_ind: "Memadai" },
+            { nisn: "113129677", nama: "IMELINDA", ttl: "JEMBER, 7 Mei 2011", mat: "43.33", ket_mat: "Memadai", ind: "56.67", ket_ind: "Memadai" },
+            { nisn: "119282843", nama: "ANANDA PUTRI MICHEL STEVANIA ANGELICA", ttl: "Jember, 24 Mei 2011", mat: "20.00", ket_mat: "Kurang", ind: "73.33", ket_ind: "Memadai" },
+            { nisn: "063448306", nama: "AHSAN TUSO", ttl: "JEMBER, 1 Juli 2006", mat: "33.33", ket_mat: "Memadai", ind: "33.33", ket_ind: "Kurang" },
+            { nisn: "101731789", nama: "MUHAMMAD AGUNG RIZKI PRATAMA", ttl: "Jember, 18 Maret 2010", mat: "33.33", ket_mat: "Memadai", ind: "60.00", ket_ind: "Memadai" },
+            { nisn: "113682321", nama: "SITI HOLIFAH", ttl: "JEMBER, 4 April 2011", mat: "30.00", ket_mat: "Kurang", ind: "60.00", ket_ind: "Memadai" },
+            { nisn: "104170234", nama: "SASKIYAH", ttl: "Jember, 15 September 2010", mat: "33.33", ket_mat: "Memadai", ind: "26.67", ket_ind: "Kurang" },
+            { nisn: "102810753", nama: "WILDA", ttl: "JEMBER, 17 Mei 2010", mat: "16.67", ket_mat: "Kurang", ind: "60.00", ket_ind: "Memadai" },
+            { nisn: "104482302", nama: "MUHAMMAD FAISAL ALFARIZI", ttl: "JEMBER, 23 Oktober 2010", mat: "43.33", ket_mat: "Memadai", ind: "30.00", ket_ind: "Kurang" },
+            { nisn: "114748521", nama: "MOHAMMAD NANDA DICKY WAHYUDI", ttl: "SITUBONDO, 1 Januari 2011", mat: "40.00", ket_mat: "Memadai", ind: "80.00", ket_ind: "Baik" },
+            { nisn: "107205734", nama: "ANANDA TEGUH IQROMAH", ttl: "JEMBER, 18 November 2010", mat: "16.67", ket_mat: "Kurang", ind: "50.00", ket_ind: "Memadai" },
+            { nisn: "098982274", nama: "SAFINATUL AULIA", ttl: "Jember, 28 Desember 2009", mat: "50.00", ket_mat: "Memadai", ind: "80.00", ket_ind: "Baik" },
+            { nisn: "106770199", nama: "MUHAMMAD RIZAL BAKRI", ttl: "JEMBER, 19 Maret 2010", mat: "30.00", ket_mat: "Kurang", ind: "40.00", ket_ind: "Kurang" },
+            { nisn: "108521949", nama: "MOHAMMAD NAZRIL SETIAWAN", ttl: "BANYUWANGI, 5 Juni 2010", mat: "43.33", ket_mat: "Memadai", ind: "36.67", ket_ind: "Kurang" },
+            { nisn: "112763231", nama: "FELISIA ICHA PUTRI", ttl: "JEMBER, 12 April 2011", mat: "50.00", ket_mat: "Memadai", ind: "56.67", ket_ind: "Memadai" },
+            { nisn: "109254949", nama: "FAHRIL DWI SAKARIA MAULANA", ttl: "Jember, 28 Februari 2010", mat: "16.67", ket_mat: "Kurang", ind: "43.33", ket_ind: "Kurang" },
+            { nisn: "107496618", nama: "NABILA DWIKA PUTRI", ttl: "Jember, 5 November 2010", mat: "36.67", ket_mat: "Memadai", ind: "76.67", ket_ind: "Baik" },
+            { nisn: "106508266", nama: "SRI WAHYUNI", ttl: "Jember, 25 Agustus 2010", mat: "30.00", ket_mat: "Kurang", ind: "73.33", ket_ind: "Memadai" },
+            { nisn: "107690329", nama: "NAYLATUL MUNAWAROH", ttl: "JEMBER, 25 September 2010", mat: "33.33", ket_mat: "Memadai", ind: "63.33", ket_ind: "Memadai" },
+            { nisn: "114206907", nama: "MOCH. AKMAL FARADIS", ttl: "JEMBER, 24 Januari 2011", mat: "36.67", ket_mat: "Memadai", ind: "73.33", ket_ind: "Memadai" },
+            { nisn: "106501055", nama: "NAIDA NOVIANA FATIN", ttl: "BONDOWOSO, 9 November 2010", mat: "36.67", ket_mat: "Memadai", ind: "80.00", ket_ind: "Baik" },
+            { nisn: "115357694", nama: "YASMIN SAFARANI AINUR ROHIM", ttl: "JEMBER, 29 Januari 2011", mat: "36.67", ket_mat: "Memadai", ind: "53.33", ket_ind: "Memadai" },
+            { nisn: "101459494", nama: "AUFA BILAL RICKY SYAHPUTRA", ttl: "JEMBER, 15 September 2010", mat: "33.33", ket_mat: "Memadai", ind: "80.00", ket_ind: "Baik" },
+            { nisn: "119829233", nama: "NADIA FRANSISKA HOIROMI", ttl: "JEMBER, 7 Februari 2011", mat: "36.67", ket_mat: "Memadai", ind: "60.00", ket_ind: "Memadai" },
+            { nisn: "103885992", nama: "MOH. IKROM BAIHAKI", ttl: "JEMBER, 11 November 2010", mat: "36.67", ket_mat: "Memadai", ind: "66.67", ket_ind: "Memadai" },
+            { nisn: "108068342", nama: "IKLIMATUL MUNAWWARAH", ttl: "JEMBER, 20 September 2010", mat: "43.33", ket_mat: "Memadai", ind: "63.33", ket_ind: "Memadai" },
+            { nisn: "101288374", nama: "M LUTFAN MUZAQQI", ttl: "JEMBER, 23 Oktober 2010", mat: "36.67", ket_mat: "Memadai", ind: "70.00", ket_ind: "Memadai" },
+            { nisn: "107242800", nama: "FILZAH ANDIEN AL - GHIFARI", ttl: "JEMBER, 7 November 2010", mat: "36.67", ket_mat: "Memadai", ind: "53.33", ket_ind: "Memadai" },
+            { nisn: "118406388", nama: "KAMSARI FATUS SIFAUR RODIYAH", ttl: "Jember, 24 Oktober 2011", mat: "33.33", ket_mat: "Memadai", ind: "70.00", ket_ind: "Memadai" },
+            { nisn: "102719795", nama: "KEVIN ARYA RAMADANI", ttl: "JEMBER, 11 Agustus 2010", mat: "43.33", ket_mat: "Memadai", ind: "76.67", ket_ind: "Baik" },
+            { nisn: "102363472", nama: "AHMAD RAMDANI RIZQI", ttl: "JEMBER, 13 Juli 2010", mat: "40.00", ket_mat: "Memadai", ind: "70.00", ket_ind: "Memadai" },
+            { nisn: "103332338", nama: "FIRDATUS SOLEHA", ttl: "JEMBER, 1 Maret 2010", mat: "43.33", ket_mat: "Memadai", ind: "76.67", ket_ind: "Baik" },
+            { nisn: "112177735", nama: "FITA", ttl: "JEMBER, 15 April 2011", mat: "36.67", ket_mat: "Memadai", ind: "70.00", ket_ind: "Memadai" },
+            { nisn: "105736710", nama: "MUHAMMAD FAREL", ttl: "Jember, 21 Oktober 2010", mat: "46.67", ket_mat: "Memadai", ind: "83.33", ket_ind: "Baik" },
+            { nisn: "119819972", nama: "MOHAMMAD ZAKI MAULANA RAZIQ", ttl: "Jember, 7 Februari 2011", mat: "20.00", ket_mat: "Kurang", ind: "66.67", ket_ind: "Memadai" },
+            { nisn: "118211513", nama: "LIRA HANY KHORIMAH", ttl: "JEMBER, 3 Maret 2011", mat: "36.67", ket_mat: "Memadai", ind: "63.33", ket_ind: "Memadai" },
+            { nisn: "102147439", nama: "MHETALIL FATUL LAELA", ttl: "JEMBER, 30 Oktober 2010", mat: "60.00", ket_mat: "Baik", ind: "73.33", ket_ind: "Memadai" },
+            { nisn: "108599999", nama: "MUHAMMAD DWI RENDRA HADI", ttl: "JEMBER, 1 Agustus 2010", mat: "30.00", ket_mat: "Kurang", ind: "46.67", ket_ind: "Kurang" },
+            { nisn: "106087941", nama: "YOGA ADITIYA FEBRIANSYAH", ttl: "JEMBER, 1 Mei 2010", mat: "86.67", ket_mat: "Baik", ind: "90.00", ket_ind: "Baik" },
+            { nisn: "105550519", nama: "WINA FITRIYATUL INAYAH", ttl: "JEMBER, 12 September 2010", mat: "56.67", ket_mat: "Baik", ind: "63.33", ket_ind: "Memadai" },
+            { nisn: "106336368", nama: "ACHMAD FAREL EFFENDI", ttl: "JEMBER, 29 Mei 2010", mat: "43.33", ket_mat: "Memadai", ind: "80.00", ket_ind: "Baik" },
+            { nisn: "108574581", nama: "MUHAMMAD HAIDAR JIBRAN ONKY PUTRA", ttl: "Jember, 19 Maret 2010", mat: "46.67", ket_mat: "Memadai", ind: "76.67", ket_ind: "Baik" },
+            { nisn: "105394819", nama: "SEFI IRANATA", ttl: "JEMBER, 5 Oktober 2010", mat: "53.33", ket_mat: "Memadai", ind: "83.33", ket_ind: "Baik" },
+            { nisn: "108561230", nama: "WELIYA ABDUR RIDHO", ttl: "Jember, 24 Februari 2010", mat: "30.00", ket_mat: "Kurang", ind: "56.67", ket_ind: "Memadai" },
+            { nisn: "103220308", nama: "AHMAD MAULANA N. FARISI", ttl: "jember, 24 November 2010", mat: "33.33", ket_mat: "Memadai", ind: "63.33", ket_ind: "Memadai" },
+            { nisn: "103747001", nama: "MELINDA RASYA FIANA", ttl: "Jember, 22 April 2010", mat: "26.67", ket_mat: "Kurang", ind: "60.00", ket_ind: "Memadai" },
+            { nisn: "109876034", nama: "ZAINAL ABIDIN", ttl: "JEMBER, 14 Juni 2010", mat: "30.00", ket_mat: "Kurang", ind: "46.67", ket_ind: "Kurang" },
+            { nisn: "109241789", nama: "CINDI AMELIA AGATHA", ttl: "Jember, 18 Juli 2010", mat: "40.00", ket_mat: "Memadai", ind: "76.67", ket_ind: "Baik" },
+            { nisn: "102700410", nama: "NURLAILIAH RAMADHANI", ttl: "JEMBER, 31 Agustus 2010", mat: "36.67", ket_mat: "Memadai", ind: "43.33", ket_ind: "Kurang" },
+            { nisn: "116527792", nama: "MUHAMMAD ADILA RAHMATULLAH", ttl: "JEMBER, 25 Januari 2011", mat: "40.00", ket_mat: "Memadai", ind: "56.67", ket_ind: "Memadai" },
+            { nisn: "106298286", nama: "MUHAMMAD ROFIQUS SHOLIHIN", ttl: "JEMBER, 11 Agustus 2010", mat: "33.33", ket_mat: "Memadai", ind: "40.00", ket_ind: "Kurang" },
+            { nisn: "109151596", nama: "SEVIY HASAN", ttl: "Jember, 15 Juni 2010", mat: "-", ket_mat: "-", ind: "-", ket_ind: "-" },
+            { nisn: "105021449", nama: "FARHAN HAMZAH SYAFI FIRMANSYAH", ttl: "JEMBER, 25 April 2010", mat: "36.67", ket_mat: "Memadai", ind: "80.00", ket_ind: "Baik" },
+            { nisn: "114754782", nama: "MAILA ANINDIA PUTRI", ttl: "JEMBER, 29 Mei 2011", mat: "50.00", ket_mat: "Memadai", ind: "46.67", ket_ind: "Kurang" },
+            { nisn: "117228272", nama: "FATHORROZI", ttl: "Jember, 30 Juli 2011", mat: "36.67", ket_mat: "Memadai", ind: "30.00", ket_ind: "Kurang" },
+            { nisn: "109478134", nama: "NURUL ARIFKA", ttl: "JEMBER, 29 Oktober 2010", mat: "33.33", ket_mat: "Memadai", ind: "83.33", ket_ind: "Baik" },
+            { nisn: "107121003", nama: "NAURAH IFTINAN QOTRUNNADA", ttl: "JEMBER, 13 Desember 2010", mat: "33.33", ket_mat: "Memadai", ind: "66.67", ket_ind: "Memadai" },
+            { nisn: "099681704", nama: "AHMAD SARIF AHFAS AL URAIDI", ttl: "Jember, 10 November 2009", mat: "33.33", ket_mat: "Memadai", ind: "33.33", ket_ind: "Kurang" },
+            { nisn: "104138977", nama: "MIA RAUDATUL JENNAH", ttl: "JEMBER, 26 Mei 2010", mat: "33.33", ket_mat: "Memadai", ind: "56.67", ket_ind: "Memadai" },
+            { nisn: "114354102", nama: "MUHAMMAD FARHAN AYYUBI FIRMANSYAH", ttl: "Jember, 1 Maret 2011", mat: "43.33", ket_mat: "Memadai", ind: "63.33", ket_ind: "Memadai" },
+            { nisn: "119629260", nama: "NURIN DIAH", ttl: "JEMBER, 3 April 2011", mat: "36.67", ket_mat: "Memadai", ind: "46.67", ket_ind: "Kurang" },
+            { nisn: "104092953", nama: "IKBAL", ttl: "JEMBER, 13 November 2010", mat: "50.00", ket_mat: "Memadai", ind: "26.67", ket_ind: "Kurang" },
+            { nisn: "101144374", nama: "AHMAD HAIRUL MATRUBI", ttl: "JEMBER, 10 Juni 2010", mat: "36.67", ket_mat: "Memadai", ind: "66.67", ket_ind: "Memadai" },
+            { nisn: "114630543", nama: "NANDA NURMADANI", ttl: "JEMBER, 22 Maret 2011", mat: "46.67", ket_mat: "Memadai", ind: "73.33", ket_ind: "Memadai" },
+            { nisn: "107515358", nama: "MUHAMMAD FARHANI", ttl: "Jember, 14 Mei 2010", mat: "56.67", ket_mat: "Baik", ind: "70.00", ket_ind: "Memadai" },
+            { nisn: "106041876", nama: "LAILATUL HASANAH", ttl: "Jember, 6 September 2010", mat: "33.33", ket_mat: "Memadai", ind: "13.33", ket_ind: "Kurang" },
+            { nisn: "108571895", nama: "FAYAT MAHLUFI", ttl: "JEMBER, 28 Juli 2010", mat: "43.33", ket_mat: "Memadai", ind: "50.00", ket_ind: "Memadai" },
+            { nisn: "106450850", nama: "AHMAD ALVIN HAFIBILLAH", ttl: "Jember, 12 April 2010", mat: "40.00", ket_mat: "Memadai", ind: "66.67", ket_ind: "Memadai" }
+        ];
+
+        // Helper untuk menentukan tipe kelas badge warna berdasarkan teks keterangan
+        function dapatkanKelasBadge(keterangan) {
+            const ket = keterangan.trim().toLowerCase();
+            if (ket === "memadai") return "badge-memadai";
+            if (ket === "kurang") return "badge-kurang";
+            if (ket === "baik") return "badge-baik";
+            return "badge-kosong";
+        }
+
+        function prosesCari() {
+            const keyword = document.getElementById('inputCari').value.trim().toUpperCase();
+            const areaHasil = document.getElementById('areaHasil');
+
+            if (!keyword) {
+                alert("Silakan masukkan NISN atau Nama terlebih dahulu!");
+                return;
+            }
+
+            // Memfilter data berdasarkan kecocokan parsial NISN atau Nama Peserta
+            const hasilFilter = databaseTka.filter(data => 
+                data.nisn.includes(keyword) || data.nama.includes(keyword)
+            );
+
+            areaHasil.style.display = "block";
+
+            if (hasilFilter.length > 0) {
+                let htmlTabel = `
+                    <p style="color: var(--success); font-weight: 600; margin-bottom: 0.8rem;">🎉 Hasil Pencarian Ditemukan (${hasilFilter.length} Siswa):</p>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>NISN</th>
+                                    <th>Nama Peserta</th>
+                                    <th>Tempat, Tanggal Lahir</th>
+                                    <th>Matematika</th>
+                                    <th>Bahasa Indonesia</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                `;
+
+                hasilFilter.forEach(item => {
+                    const classMat = dapatkanKelasBadge(item.ket_mat);
+                    const classInd = dapatkanKelasBadge(item.ket_ind);
+
+                    htmlTabel += `
+                        <tr>
+                            <td>${item.nisn}</td>
+                            <td class="student-name">${item.nama}</td>
+                            <td>${item.ttl}</td>
+                            <td>
+                                <strong>${item.mat}</strong><br>
+                                <span class="badge ${classMat}">${item.ket_mat}</span>
+                            </td>
+                            <td>
+                                <strong>${item.ind}</strong><br>
+                                <span class="badge ${classInd}">${item.ket_ind}</span>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                htmlTabel += `
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+                areaHasil.innerHTML = htmlTabel;
+            } else {
+                areaHasil.innerHTML = `
+                    <div style="background-color: #fff1f2; border: 1px solid #fecaca; border-radius: 8px; padding: 1.5rem; text-align: center; color: var(--danger);">
+                        <strong>❌ Data Tidak Ditemukan</strong><br>
+                        <p style="font-size: 0.9rem; margin-top: 5px; color: #9f1239;">Periksa kembali NISN atau ejaan Nama Lengkap yang dimasukkan.</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Fitur pendukung: Menekan tombol 'Enter' pada keyboard langsung memicu fungsi pencarian
+        document.getElementById("inputCari").addEventListener("keyup", function(event) {
+            if (event.key === "Enter") {
+                prosesCari();
+            }
+        });
+    </script>
+</body>
+</html>
